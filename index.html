@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabella Cruz Atelier</title>
+<link rel="icon" href="img/monograma.svg" type="image/svg+xml">
+<meta property="og:title" content="Isabella Cruz Atelier">
+<meta property="og:description" content="Moda con propósito. Prendas exclusivas y ediciones limitadas, diseñadas en Cali. Pedidos por WhatsApp a toda Colombia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta name="description" content="Isabella Cruz Atelier · Moda con propósito. Prendas exclusivas y ediciones limitadas desde Cali, Colombia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://docs.google.com">
+<style>
+/* VOICE: sereno, cálido y elegante, como una boutique de autor en Cali.
+   IDEA: el lookbook del atelier: fotos grandes, aire, y la etiqueta de la prenda como ficha.
+   PICTURE: tríptico de fotos reales de la marca a todo el ancho en la portada.
+   COLOUR and TYPE: chocolate profundo en bandas, fondo hueso casi blanco, terracota como acento, oliva de apoyo; Cormorant Garamond (la letra del logotipo) + Jost.
+   LAYOUT: anuncio, cabecera fija, tríptico, colecciones, tienda en rejilla, editorial, nosotros, tallas, visítanos, preguntas, pie. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf8f4,#1a1310);--paper:light-dark(#f2ece3,#241a15);--ink:light-dark(#2a1d17,#f2eae0);
+  --mute:light-dark(#6e6057,#bcaea0);--line:light-dark(#e4dacd,#3b2d26);
+  --choco:light-dark(#3b2219,#110b09);--on:#f2eae0;--terra:light-dark(#a6461d,#dd7c50);--olive:light-dark(#5c5829,#a9a565);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,50px)}
+h3{font-size:27px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:400;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--on);color:var(--choco);border-color:var(--on)}
+.btn.full{width:100%}
+.mono{width:1em;height:1.2em;fill:currentColor}
+/* anuncio + cabecera */
+.ann{background:var(--choco);color:var(--on);font-size:13.5px;text-align:center;padding:9px 16px}
+.ann span+span::before{content:"·";margin:0 .7em;opacity:.6}
+@media(max-width:700px){.ann span:not(:nth-child(2)){display:none}.ann span+span::before{content:none}}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(3vw,16px);min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand .mono{font-size:38px}
+.wm,.wm-big{display:block;background:currentColor;-webkit-mask:url(img/wordmark.png) center/contain no-repeat;mask:url(img/wordmark.png) center/contain no-repeat}
+.wm{width:150px;height:41px}
+.wm-big{width:clamp(260px,46vw,580px);aspect-ratio:715/195;margin:0 auto 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;padding:10px 12px;font-size:15px;border-bottom:1px solid transparent}
+nav.main a:hover{border-color:var(--terra)}
+.icon-btn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:0;background:none;cursor:pointer;flex:none}
+.icon-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4}
+.count{position:absolute;top:4px;right:2px;min-width:19px;height:19px;border-radius:10px;background:var(--terra);color:#fff;font-size:11.5px;display:grid;place-items:center;padding:0 5px;font-weight:500}
+.count[data-n="0"]{display:none}
+#menuBtn{display:none}
+@media(max-width:900px){#menuBtn{display:grid;margin-left:auto}nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(3vw,16px) 18px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}nav.main a{padding:13px 4px;font-size:17px;border-bottom:1px solid var(--line)}}
+/* portada */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;height:min(86vh,820px);min-height:520px;background:var(--choco);overflow:hidden}
+.hero figure{margin:0;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;animation:drift 18s ease-out both}
+.hero figure:nth-child(1) img{object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,9,0) 30%,rgba(20,12,9,.55) 58%,rgba(20,12,9,.9))}
+.hero-copy{text-shadow:0 1px 18px rgba(0,0,0,.45);position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 max(5vw,16px) clamp(28px,6vh,64px);color:var(--on);text-align:center;display:grid;justify-items:center}
+.hero-copy .mono{font-size:54px;margin-bottom:14px}
+.hero-copy .wm-big{filter:drop-shadow(0 1px 12px rgba(0,0,0,.4))}
+.hero-copy h1{font-size:clamp(52px,8vw,104px);font-weight:300;line-height:.95}
+.hero-copy .sub{font-size:13px;letter-spacing:.55em;margin:6px 0 18px;padding-left:.55em}
+.hero-copy p{font-size:18px;max-width:46ch;margin:0 auto 22px;opacity:.92}
+.hero-copy .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hero-copy .btn{background:var(--on);color:var(--choco);border-color:var(--on)}
+.hero-copy .btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.hero-copy .btn.ghost{background:transparent;color:var(--on)}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;height:88vh}.hero figure:not(:nth-child(2)){display:none}}
+/* colecciones */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{margin:0;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px) and (min-width:701px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--paper);color:var(--on);text-align:left}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.col:hover img{transform:scale(1.04)}
+.col span{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(20,12,9,.75));display:grid}
+.col b{font:400 30px/1.05 var(--serif)}.col i{font-style:normal;font-size:14.5px;opacity:.9}
+@media(max-width:700px){.cols{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.col{scroll-snap-align:start}}
+/* tienda */
+#tienda{background:var(--paper)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.n{font-size:12.5px;opacity:.6;margin-left:2px}
+.right{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.search{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:240px}
+.morewrap{display:grid;justify-items:center;gap:10px;margin-top:36px}
+.sort{min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.right{margin-left:0;width:100%}.search{flex:1 1 100%;width:auto}.sort{flex:1 1 100%}}
+.card{display:grid;gap:10px;cursor:pointer}
+.ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.ph img+img{opacity:0}
+.card:hover .ph img+img{opacity:1}
+.card:hover .ph img:only-of-type{transform:scale(1.04)}
+.tag{position:absolute;top:10px;left:10px;z-index:1;background:var(--bg);color:var(--ink);font-size:12.5px;padding:4px 10px}
+.quick{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;opacity:0;transform:translateY(8px);transition:.3s}
+.card:hover .quick,.quick:focus-visible{opacity:1;transform:none}
+@media(hover:none){.quick{display:none}}
+.card h3{font-size:22px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;color:var(--mute)}
+.price{font-weight:400;color:var(--ink);white-space:nowrap;font-size:16px}
+.dots{display:flex;gap:5px}
+.dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--mute)}
+/* editorial */
+.edit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--choco);color:var(--on)}
+.edit img{width:100%;height:100%;max-height:760px;object-fit:cover}
+.edit .txt{padding:clamp(36px,6vw,96px) max(5vw,20px);align-self:center}
+.edit .txt p{color:#d9cbbd;font-size:18px}
+.edit em{font-family:var(--serif);font-size:22px;color:#e9b394}
+@media(max-width:760px){.edit{grid-template-columns:none}.edit img{max-height:520px}}
+/* nosotros */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.about .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.about .pics img:first-child{aspect-ratio:3/4.6}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.vals b{display:block;font:400 22px var(--serif);margin-bottom:4px}.vals span{font-size:14.5px;color:var(--mute)}
+@media(max-width:820px){.about{grid-template-columns:none}.vals{grid-template-columns:none}}
+/* envios y lookbook */
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.sc{background:var(--paper);padding:22px;display:grid;gap:4px}
+.sc b{font:400 29px/1.1 var(--serif)}
+.sc span{color:var(--mute);font-size:15px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.steps li{counter-increment:s;position:relative;padding-top:48px;font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:400 19px var(--serif)}
+.steps b{font-weight:500}
+@media(max-width:1000px){.ship{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ship{grid-template-columns:none}}
+@media(max-width:480px){.steps{grid-template-columns:none}}
+.look{background:var(--choco);color:var(--on);padding:clamp(44px,6vw,92px) 0}
+.lh{display:flex;align-items:end;gap:16px;flex-wrap:wrap;padding:0 max(5vw,16px);margin-bottom:26px}
+.lh p{margin:6px 0 0;color:#d9cbbd}
+.lnav{margin-left:auto;display:flex;gap:8px}
+.lnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,234,224,.5);background:none;color:var(--on);font-size:22px;cursor:pointer}
+.lnav button:hover{background:var(--on);color:var(--choco)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px);scroll-padding:0 max(5vw,16px);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;flex:none;height:clamp(320px,56vh,540px);scroll-snap-align:start}
+.strip img{height:100%;width:auto;object-fit:cover}
+/* tallas, visitanos, faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.two{grid-template-columns:none}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:400;color:var(--mute);font-size:14.5px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.visit{background:var(--paper)}
+.addr{font:400 30px/1.15 var(--serif);margin:8px 0 18px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:400 23px/1.25 var(--serif);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:300 26px var(--sans)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute)}
+footer{background:var(--choco);color:var(--on)}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.ft .mono{font-size:56px;margin-bottom:12px}
+.ft h4{font:400 21px var(--serif);margin:0 0 10px}
+.ft a{display:block;text-decoration:none;padding:5px 0;color:#d9cbbd}.ft a:hover{color:#fff}
+.ft p{color:#d9cbbd;font-size:15px}
+.copy{border-top:1px solid rgba(242,234,224,.15);margin-top:36px;padding-top:18px;font-size:13.5px;color:#bfae9f}
+@media(max-width:760px){.ft{grid-template-columns:none}}
+/* capas: ficha y bolso */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(20,12,9,.55);display:none}
+.scrim.on{display:block}
+.modal{position:fixed;z-index:60;inset:4vh 50% auto auto;transform:translateX(50%);width:min(1040px,94vw);max-height:92vh;overflow:auto;background:var(--bg);display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.modal.on{display:grid}
+.gal{position:relative;background:var(--paper)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
+.nav-g{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;font-size:20px;opacity:.9}
+.nav-g.prev{left:10px}.nav-g.next{right:10px}
+.pip{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.pip i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5}.pip i.on{opacity:1}
+.info{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.info .k{font-size:14px;color:var(--mute)}
+.info h2{font-size:clamp(34px,4vw,46px)}
+.info .price{font-size:21px}
+.opt-l{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px}
+.opt-l a{color:var(--mute)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-width:48px;min-height:46px;padding:0 14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--terra)}
+.qty{display:inline-flex;border:1px solid var(--line);height:48px}
+.qty button{width:44px;border:0;background:none;cursor:pointer;font-size:20px}
+.qty output{width:36px;display:grid;place-items:center}
+.addrow{display:flex;gap:10px}.addrow .btn{flex:1}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.msg{font-size:14.5px;color:var(--terra);min-height:1.2em}
+.opt.off{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.opt.sz.bp::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--olive);margin-left:2px}
+.estado{font-size:14.5px;margin:10px 0 0;color:var(--mute);min-height:1.3em}
+.estado.lista{color:var(--olive)}.estado.pedido{color:var(--ink)}.estado.agotada{color:var(--terra)}
+.btn:disabled{opacity:.5;cursor:not-allowed;background:var(--mute);border-color:var(--mute)}
+.tag.out{background:var(--ink);color:var(--bg)}.tag.new{background:var(--terra);color:#fff}
+.card.sold .ph img{filter:grayscale(.6);opacity:.75}
+.li .est{margin-top:2px}.li .est.lista{color:var(--olive)}.li .est.agotada{color:var(--terra)}
+@media(max-width:760px){.modal>.x{position:fixed}.modal{inset:0;transform:none;width:100%;max-height:none;height:100%;grid-template-columns:none;align-content:start}.track img{aspect-ratio:4/5}}
+.drawer{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .35s ease;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:28px}
+.dh .x{position:static}
+.db{flex:1;overflow:auto;padding:8px 20px}
+.df{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:76px;height:100px;object-fit:cover}
+.li b{font:400 20px/1.1 var(--serif)}
+.li small{display:block;color:var(--mute);font-size:13.5px}
+.li .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.li .qty{height:40px}.li .qty button{width:38px}
+.rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13.5px;min-height:40px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.tot b{font-weight:500}
+.small{font-size:13.5px;color:var(--mute)}
+.form{display:grid;gap:12px;padding:10px 0}
+.form label{display:grid;gap:5px;font-size:14.5px}
+.form input,.form select,.form textarea{min-height:46px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:100%}
+.form textarea{min-height:80px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 12px;min-height:46px;cursor:pointer;font-size:15px}
+.seg input{accent-color:var(--terra)}
+.done{display:grid;gap:14px;padding:18px 0}
+.done pre{white-space:pre-wrap;background:var(--paper);padding:14px;font:13.5px/1.5 var(--sans);margin:0;max-height:260px;overflow:auto}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px;fill:currentColor}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;font-size:15px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-mono" viewBox="0 0 558 675"><path fill-rule="evenodd" d="M218.0 668.6C211.1 667.8 204.4 666.8 203.0 666.2C201.6 665.7 197.1 664.7 193.0 664.1C184.5 662.8 169.9 658.8 162.5 655.8C159.8 654.7 155.0 653.0 152.0 652.0C146.1 650.1 123.1 638.6 116.4 634.2C114.1 632.7 110.3 630.2 107.9 628.6C100.8 623.9 85.2 610.4 76.0 601.1C64.6 589.5 54.6 577.0 36.3 551.2C25.1 535.5 12.5 506.6 10.5 492.0C10.1 489.5 9.1 483.9 8.2 479.5C5.8 467.9 5.8 430.9 8.2 422.5C9.1 419.2 10.3 413.0 10.9 408.7C11.5 404.4 12.8 399.3 13.9 397.2C14.9 395.2 16.0 392.4 16.3 391.0C17.6 386.0 28.4 371.2 34.6 366.1C51.1 352.5 64.9 348.5 85.3 351.5C91.4 352.3 98.4 354.0 100.8 355.0C105.8 357.3 112.9 357.6 115.2 355.8C117.1 354.2 122.1 346.7 124.7 341.5C125.8 339.3 128.7 333.6 131.2 328.9C133.7 324.2 136.1 319.3 136.5 317.9C136.9 316.6 137.8 314.8 138.5 314.0C139.2 313.2 141.9 307.8 144.4 302.0C147.0 296.2 150.2 289.4 151.5 286.9C152.9 284.3 154.0 281.6 154.0 280.9C154.0 280.1 155.6 276.4 157.5 272.6C159.4 268.7 161.0 264.7 161.0 263.6C161.0 262.4 162.2 259.7 163.5 257.5C164.9 255.3 166.0 252.7 166.0 251.7C166.0 250.8 167.3 246.7 168.9 242.7C172.1 234.6 175.6 224.5 177.2 218.5C177.7 216.3 179.5 210.4 181.0 205.5C184.8 193.7 191.2 167.1 194.5 149.5C195.9 141.8 197.7 132.3 198.5 128.5C201.4 113.7 202.8 101.3 206.0 60.5C208.5 27.7 208.6 31.5 205.6 28.5C203.0 25.9 203.0 25.9 165.0 26.1C123.0 26.3 124.0 26.5 124.0 20.0C124.0 11.4 129.7 9.0 150.2 9.0C157.5 8.9 166.7 8.5 170.5 8.0C180.6 6.7 232.9 5.6 243.2 6.4C256.4 7.6 261.8 12.1 257.1 18.2C255.5 20.2 253.9 20.8 249.3 21.3C231.1 23.2 225.6 25.5 222.2 32.4C219.9 37.0 218.6 75.7 220.6 78.8C222.7 82.0 223.9 81.4 228.8 73.9C234.9 64.8 250.6 48.2 257.6 43.6C260.8 41.5 264.6 38.9 266.0 38.0C271.0 34.6 282.6 29.6 293.4 26.2C303.2 23.2 306.1 22.7 318.6 22.3C339.6 21.5 348.6 23.2 366.0 31.1C371.1 33.5 386.0 43.0 386.0 43.9C386.0 44.3 387.3 45.3 388.9 46.3C393.8 49.2 408.2 64.7 411.9 71.0C412.7 72.4 414.9 76.0 416.7 78.9C423.6 90.3 428.7 107.0 431.0 125.7C433.2 142.9 431.1 177.6 427.0 192.5C419.1 221.2 419.0 220.8 429.9 227.4C436.1 231.2 438.0 234.1 436.0 236.5C434.2 238.6 433.0 238.4 423.6 234.5C418.9 232.6 414.4 231.0 413.4 231.0C410.4 231.0 382.3 218.4 379.2 215.7C376.5 213.2 376.4 210.4 379.0 209.0C380.7 208.1 382.2 208.4 386.5 210.4C393.3 213.7 395.3 213.6 400.5 210.3C404.0 208.1 405.4 206.3 408.3 199.6C410.3 195.1 412.4 189.3 413.0 186.7C413.6 184.0 414.7 180.2 415.6 178.2C419.3 169.2 421.3 142.8 419.5 126.5C415.7 93.1 400.7 67.8 374.0 50.3C363.6 43.5 344.0 36.5 330.0 34.6C316.5 32.8 291.9 37.6 276.0 45.3C264.1 51.0 244.8 71.9 236.3 88.5C222.9 114.5 220.0 123.4 219.3 140.0C218.0 176.4 233.7 211.1 268.1 247.5C285.9 266.2 292.3 273.5 303.7 287.6C318.0 305.2 325.2 314.6 327.0 318.1C328.0 320.0 329.6 322.2 330.5 323.0C331.4 323.8 333.0 326.0 334.0 328.0C336.6 333.0 342.4 338.0 345.8 338.0C347.4 338.0 351.7 335.8 356.5 332.6C374.2 320.7 393.5 311.9 406.3 309.9C410.2 309.3 419.1 309.0 426.0 309.2C437.2 309.6 439.2 309.9 445.5 312.7C449.4 314.4 453.6 316.0 455.0 316.3C460.2 317.6 474.9 329.7 484.1 340.3C491.1 348.3 491.7 351.5 487.1 356.1C481.7 361.5 476.7 359.0 479.0 352.1C480.7 346.9 479.9 345.0 472.6 338.3C454.1 321.0 431.1 314.2 408.8 319.5C396.5 322.5 394.4 323.2 383.5 328.5C368.5 335.8 359.2 342.4 356.1 347.9C353.7 352.3 353.7 352.3 355.5 357.7C356.5 360.7 359.9 367.0 363.0 371.8C372.7 386.7 381.0 400.8 382.2 404.2C382.8 406.0 384.0 408.6 384.9 409.9C388.7 415.8 401.0 448.7 401.0 453.1C401.0 454.0 401.9 457.6 403.0 461.1C405.2 468.2 408.6 488.9 410.1 505.0C411.6 519.8 410.7 560.1 408.7 566.5C407.9 569.2 406.7 575.5 406.0 580.5C405.3 585.5 403.7 592.0 402.5 595.0C401.3 598.0 399.7 602.2 399.0 604.3C397.3 609.7 393.2 616.9 389.3 621.3C386.7 624.3 386.0 625.9 386.2 628.3C387.1 637.3 420.6 644.2 448.0 641.1C457.9 639.9 467.2 637.0 475.0 632.5C476.4 631.7 479.3 630.1 481.5 628.9C489.8 624.4 503.5 610.7 515.4 595.0C520.9 587.8 531.7 569.2 532.6 565.4C533.0 563.8 534.6 559.6 536.1 556.1C540.7 546.0 539.8 542.2 532.6 539.7C528.2 538.2 526.4 536.1 527.3 533.6C527.8 532.3 529.4 532.0 536.2 532.1C547.2 532.2 549.1 532.9 551.4 537.2C553.4 540.7 553.4 540.8 551.2 548.2C537.0 596.0 504.3 637.6 466.6 655.9C443.3 667.3 408.2 668.7 376.0 659.5C373.0 658.7 369.7 658.0 368.5 658.0C367.4 658.0 362.0 655.7 356.5 653.0C345.1 647.2 344.5 647.3 331.5 654.4C328.2 656.2 323.7 658.1 321.5 658.5C319.4 658.9 316.3 659.8 314.8 660.6C313.2 661.4 305.3 663.7 297.2 665.6C282.7 669.1 282.1 669.1 256.5 669.5C239.0 669.8 226.4 669.5 218.0 668.6ZM277.5 652.9C290.5 651.1 297.0 649.6 306.0 646.6C311.1 644.9 311.2 641.8 306.3 639.5C298.8 635.9 291.7 630.7 284.8 623.7C270.0 608.6 251.7 589.1 250.2 586.7C249.2 585.4 246.4 581.2 243.9 577.4C241.4 573.6 237.1 566.5 234.3 561.5C231.6 556.5 228.9 551.6 228.3 550.5C227.7 549.4 224.8 543.5 221.9 537.5C215.3 523.4 203.3 498.6 191.7 475.0C183.3 457.9 182.2 456.0 175.8 449.8C169.9 444.1 167.9 442.9 162.2 441.2C151.7 438.1 150.8 438.0 134.7 437.5C106.2 436.6 68.3 442.5 37.7 452.6C28.9 455.5 27.5 456.6 26.0 461.8C22.6 474.1 31.2 504.7 46.7 535.0C52.8 547.1 53.9 548.8 70.5 573.4C76.3 581.9 103.6 607.8 108.9 609.8C109.8 610.1 113.9 612.6 118.0 615.4C122.2 618.2 132.3 623.8 140.5 627.8C148.8 631.9 157.2 636.1 159.3 637.2C168.4 641.9 200.7 651.4 213.4 653.1C235.5 656.1 255.1 656.0 277.5 652.9ZM329.8 628.8C330.0 626.0 329.5 624.5 327.2 621.8C324.1 618.3 316.0 603.7 316.0 601.6C316.0 600.9 314.9 598.9 313.6 597.1C312.2 595.2 310.8 592.3 310.4 590.6C310.1 588.9 308.7 585.5 307.5 583.0C306.3 580.5 304.7 575.8 304.1 572.5C303.4 569.2 302.3 564.7 301.5 562.5C300.7 560.3 299.2 554.7 298.1 550.1C295.9 540.8 293.9 538.1 284.3 530.9C278.2 526.4 268.8 516.8 263.3 509.5C252.9 495.7 246.6 489.1 227.8 471.9C218.4 463.3 213.9 460.7 211.9 462.7C210.5 464.1 212.5 471.5 215.7 476.3C217.0 478.5 218.8 482.1 219.6 484.3C220.4 486.6 221.9 489.4 222.9 490.5C224.8 492.7 231.2 504.3 247.5 535.5C250.6 541.5 254.5 548.8 256.0 551.5C257.5 554.2 261.1 561.0 264.0 566.5C269.7 577.2 276.4 588.8 281.3 596.0C295.4 616.9 314.9 633.0 325.5 632.6C329.4 632.5 329.5 632.4 329.8 628.8ZM368.2 612.8C369.9 611.0 373.7 604.5 376.7 598.3C381.4 588.5 382.3 585.7 383.8 575.6C386.0 559.9 387.1 560.7 364.2 559.9C354.5 559.5 343.3 558.9 339.3 558.5C332.1 557.7 332.1 557.7 330.9 560.4C329.8 562.6 330.0 563.9 331.8 568.3C333.0 571.2 334.0 574.1 334.0 574.7C334.0 576.8 344.8 596.8 349.4 603.2C356.3 612.9 359.5 616.0 362.5 616.0C364.2 616.0 366.3 614.8 368.2 612.8ZM383.5 545.6C385.3 544.8 387.3 543.3 387.8 542.3C388.3 541.3 389.1 532.7 389.5 523.1C390.4 502.9 389.2 489.5 385.0 471.5C383.4 464.9 381.8 457.7 381.4 455.5C381.0 453.3 379.9 449.9 379.0 448.0C378.0 446.1 376.9 442.9 376.5 441.0C376.1 439.1 374.8 435.7 373.5 433.5C372.3 431.3 370.7 427.8 370.0 425.7C368.9 422.2 367.2 419.0 360.0 406.5C358.7 404.3 355.3 398.9 352.5 394.5C349.7 390.1 346.6 385.3 345.7 383.8C343.6 380.4 337.6 378.4 333.8 379.9C328.0 382.1 321.0 397.4 317.1 416.0C312.3 439.0 311.6 444.6 311.6 465.0C311.6 482.7 312.0 487.7 314.4 501.5C319.7 533.0 320.0 533.4 341.0 538.6C346.8 540.0 356.7 542.4 363.0 544.0C376.4 547.3 378.9 547.5 383.5 545.6ZM294.3 500.5C294.7 495.0 295.7 485.6 296.5 479.5C297.3 473.4 298.2 465.1 298.6 461.0C299.4 450.8 304.7 425.8 309.4 409.0C312.8 396.9 318.7 381.8 325.6 367.5C326.9 364.7 328.5 359.9 329.2 356.7C330.6 350.3 329.4 346.9 322.6 338.0C320.7 335.5 317.0 330.1 314.3 326.0C311.7 321.9 307.5 315.9 305.0 312.7C302.5 309.5 299.8 305.8 299.0 304.6C297.3 302.1 283.8 285.3 278.3 278.7C276.2 276.2 272.4 271.6 269.9 268.4C267.3 265.1 261.4 257.7 256.6 251.8C233.9 223.4 220.5 202.4 214.6 185.6C210.6 174.3 206.9 175.9 202.4 190.9C201.0 195.6 199.2 201.5 198.4 204.0C197.6 206.5 196.1 211.4 195.0 215.0C192.0 225.6 189.0 234.1 185.9 241.1C184.3 244.7 183.0 248.8 183.0 250.2C183.0 251.6 182.1 253.8 181.1 255.2C180.0 256.5 178.7 259.6 178.1 262.0C176.9 266.5 173.3 275.3 167.9 286.6C166.3 290.0 165.0 293.1 165.0 293.5C165.0 294.2 161.9 300.8 151.2 323.0C148.7 328.2 145.9 333.6 145.0 335.0C144.0 336.4 141.3 341.3 138.9 346.0C136.5 350.7 133.5 355.8 132.3 357.3C130.0 360.2 129.3 365.3 130.9 367.9C131.4 368.6 133.3 370.2 135.3 371.4C137.2 372.5 140.7 374.8 143.0 376.3C150.0 381.0 169.9 401.7 180.0 414.8C185.2 421.6 190.6 428.5 191.9 430.2C195.3 434.4 203.8 440.4 208.5 442.0C213.6 443.7 224.4 449.4 229.0 452.8C230.9 454.2 245.0 467.9 260.3 483.3C293.8 516.8 293.1 516.4 294.3 500.5ZM37.7 433.1C40.9 432.0 45.3 430.6 47.6 430.1C56.5 427.8 67.3 419.3 84.3 401.0C99.8 384.5 101.8 380.1 96.2 374.7C91.3 370.0 85.3 368.1 72.8 367.4C53.7 366.3 44.9 370.9 31.2 388.9C26.5 395.1 22.2 411.0 21.8 423.9C21.6 430.5 21.8 431.4 23.9 433.1C26.9 435.5 30.5 435.5 37.7 433.1ZM98.0 428.5C116.5 426.4 134.8 426.4 147.3 428.4C157.9 430.0 160.0 429.8 160.0 426.9C160.0 421.8 120.6 383.0 115.5 383.0C113.9 383.0 111.7 384.8 108.2 389.2C101.4 397.7 88.1 411.2 79.0 419.0C70.2 426.4 69.4 427.5 71.1 429.7C72.6 431.4 73.0 431.4 98.0 428.5Z"/></symbol></svg>
+
+<div class="ann"><span>Prendas exclusivas y ediciones limitadas</span><span>Envíos en Cali en 2 días hábiles y a toda Colombia en 5</span><span>Visítanos en Casa Oasis, Cali</span></div>
+
+<header>
+  <div class="hd">
+    <a class="brand" href="#inicio" aria-label="Isabella Cruz Atelier, inicio">
+      <svg class="mono" aria-hidden="true"><use href="#ic-mono"/></svg>
+      <span class="wm" role="img" aria-label="Isabella Cruz Atelier"></span>
+    </a>
+    <button class="icon-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="main" id="nav">
+      <a href="#tienda">Tienda</a>
+      <a href="#colecciones">Explora</a>
+      <a href="#envios">Envíos y pagos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#tallas">Tallas</a>
+      <a href="#visitanos">Visítanos</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="icon-btn" id="bagBtn" aria-label="Abrir bolso de compras"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count" data-n="0">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-label="Portada">
+    <figure><img src="img/n/danna3.webp" alt="Vestido Danna verde oliva" loading="lazy"></figure>
+    <figure><img src="img/n/katia2.webp" fetchpriority="high" alt="Vestido Katia, corpiño vino y falda estampada"></figure>
+    <figure><img src="img/n/sonia2.webp" alt="Vestido Sonia terracota con fajón blanco" loading="lazy"></figure>
+    <div class="hero-copy">
+      <svg class="mono" aria-hidden="true"><use href="#ic-mono"/></svg>
+      <h1 class="wm-big"><span class="sr">Isabella Cruz Atelier</span></h1>
+      <p>Moda con propósito. Prendas exclusivas y ediciones limitadas, diseñadas en Cali.</p>
+      <div class="ctas"><a class="btn" href="#tienda" data-go="Todo">Ver la tienda</a><a class="btn ghost" href="#tienda" data-go="Vestidos">Ver vestidos</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="colecciones">
+    <div class="wrap">
+      <div class="sec-head"><h2>Explora</h2><p>Piezas que se producen en pocas unidades.</p></div>
+      <div class="cols">
+        <button class="col" data-go="Vestidos"><img src="img/palma2-sm.webp" alt="" loading="lazy"><span><b>Vestidos</b><i>Siluetas que fluyen con naturalidad</i></span></button>
+        <button class="col" data-go="Blusas y tops"><img src="img/cat/helena-sm.webp" alt="" loading="lazy" style="object-position:50% 25%"><span><b>Blusas y tops</b><i>Para combinar y repetir</i></span></button>
+        <button class="col" data-go="Pantalones"><img src="img/cat/pantalon-almar-sm.webp" alt="" loading="lazy" style="object-position:50% 40%"><span><b>Pantalones</b><i>Tiro alto y pierna amplia</i></span></button>
+        <button class="col" data-go="Fajones y cinturones"><img src="img/cat/fajon-carmesi-sm.webp" alt="" loading="lazy" style="object-position:50% 45%"><span><b>Fajones</b><i>El detalle que transforma un look</i></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tienda">
+    <div class="wrap">
+      <div class="sec-head"><h2>Tienda</h2><p>Elige tu prenda, talla y color. Tu pedido llega a nosotras por WhatsApp.</p></div>
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="right"><input class="search" id="q" type="search" placeholder="Buscar: vestido, blusa, azul…" aria-label="Buscar prendas">
+        <select class="sort" id="sort" aria-label="Ordenar">
+          <option value="dest">Destacados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+        </select></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="morewrap"><p class="small" id="shown"></p><button class="btn ghost" id="more" style="color:var(--ink)" hidden>Ver más prendas</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="envios">
+    <div class="wrap">
+      <div class="sec-head"><h2>Envíos y pagos</h2><p>Así de fácil es comprar en el atelier.</p></div>
+      <div class="ship">
+        <div class="sc"><b>2 días hábiles</b><span>Envíos dentro de Cali</span></div>
+        <div class="sc"><b>5 días hábiles</b><span>Envíos al resto de Colombia</span></div>
+        <div class="sc"><b>Hecha para ti</b><span>Si tu talla está bajo pedido, la confeccionamos en 2 a 3 días hábiles, sin sumar tiempo al envío</span></div>
+        <div class="sc"><b>Pago seguro con Bold</b><span>Tarjeta, PSE o Nequi, con un link que te enviamos por WhatsApp</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>Elige</b> tus prendas, talla y color, y agrégalas al bolso.</li>
+        <li><b>Envía tu pedido</b> por WhatsApp desde el bolso, con tus datos de entrega.</li>
+        <li><b>Confirmamos</b> disponibilidad y costo del envío, y te enviamos el link de pago de Bold.</li>
+        <li><b>Pagas y preparamos</b> tu envío. En Cali también puedes recogerlo en Casa Oasis.</li>
+      </ol>
+      <p class="note">El costo del envío depende de tu ciudad y te lo confirmamos antes de que pagues.</p>
+    </div>
+  </section>
+
+  <section class="look" aria-label="Lookbook">
+    <div class="wrap lh"><div><h2>Lookbook</h2><p>Sesiones, pasarela y momentos del atelier.</p></div>
+      <div class="lnav"><button id="lPrev" aria-label="Fotos anteriores">‹</button><button id="lNext" aria-label="Más fotos">›</button></div></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Galería de fotos">
+      <figure><img src="img/n/raiz-serena-1.webp" alt="Modelos con prendas de Isabella Cruz Atelier en una sesión al aire libre" loading="lazy" width="1100" height="1375"></figure>
+      <figure><img src="img/n/raiz-serena-2.webp" alt="Vestido Aura y Vestido Palma en una casa colonial" loading="lazy" width="1100" height="1375"></figure>
+      <figure><img src="img/n/pasarela.webp" alt="Vestido rojo en la pasarela" loading="lazy" width="1000" height="1500"></figure>
+      <figure><img src="img/n/byn.webp" alt="Retrato en blanco y negro con estampado botánico" loading="lazy" width="1000" height="1500"></figure>
+      <figure><img src="img/n/atelier-prueba.webp" alt="Ajustes de última hora antes del desfile" loading="lazy" width="1000" height="1500"></figure>
+      <figure><img src="img/n/backstage-1.webp" alt="Detrás de escena con las modelos" loading="lazy" width="1600" height="1067"></figure>
+      <figure><img src="img/n/grupo-estudio.webp" alt="Vestido Angela, top terracota y Vestido Katia" loading="lazy" width="1000" height="1500"></figure>
+      <figure><img src="img/n/helena2.webp" alt="Blusa Helena con collar de semillas" loading="lazy" width="1100" height="1467"></figure>
+      <figure><img src="img/n/backstage-2.webp" alt="Camerino antes de la pasarela" loading="lazy" width="1600" height="1067"></figure>
+      <figure><img src="img/n/vestido-caramelo.webp" alt="Vestido de corpiño estampado y falda caramelo" loading="lazy" width="1000" height="1500"></figure>
+      <figure><img src="img/n/backstage-3.webp" alt="Modelos listas para salir" loading="lazy" width="1600" height="1067"></figure>
+      <figure><img src="img/n/danna4.webp" alt="Vestido Danna en la calle" loading="lazy" width="1100" height="1467"></figure>
+    </div>
+  </section>
+
+  <section class="band" id="nosotros">
+    <div class="wrap about">
+      <div class="pics">
+        <img src="img/cat/atelier-sm.webp" alt="En el atelier de Isabella Cruz" loading="lazy" style="object-position:40% 30%">
+        <img src="img/n/atelier-prueba-sm.webp" alt="Ajustando una prenda antes del desfile" loading="lazy">
+      </div>
+      <div>
+        <h2 style="margin-bottom:18px">Moda con propósito</h2>
+        <p class="lead">Isabella Cruz Atelier nació en Cali hace cinco años con una idea sencilla: hacer prendas que se sientan propias.</p>
+        <p>Cada pieza se diseña en el atelier bajo la dirección creativa de Isabella Cruz, en ediciones limitadas, con siluetas que fluyen, tonos tierra y estampados botánicos llenos de color. Prendas para usar con calma, repetir y llevar contigo mucho tiempo.</p>
+        <p>Gracias a quienes han sido parte de esta historia: ustedes son la razón del atelier.</p>
+        <div class="vals">
+          <div><b>Exclusiva</b><span>Pocas unidades por diseño.</span></div>
+          <div><b>A tu medida</b><span>Podemos ajustar tu prenda.</span></div>
+          <div><b>Hecha en Cali</b><span>Diseño local, de autor.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tallas" style="border-top:1px solid var(--line)">
+    <div class="wrap two">
+      <div>
+        <h2 style="margin-bottom:16px">Guía de tallas</h2>
+        <p class="lead">Manejamos tallas S, M y L. Mide tu busto, cintura y cadera con una cinta métrica, sin apretar, y compara con la tabla.</p>
+        <p>¿Estás entre dos tallas o quieres un ajuste especial? Marca «Quiero ajustes a mi medida» al agregar la prenda y te escribimos para tomar tus medidas.</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Talla</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr></thead>
+          <tbody id="sizeRows"></tbody>
+        </table>
+        <p class="note">Medidas en centímetros, de referencia general. Pueden variar según el diseño.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band visit" id="visitanos">
+    <div class="wrap two">
+      <div>
+        <h2>Visítanos</h2>
+        <p class="addr">Casa Oasis<br>Calle 6 #5-37, Cali</p>
+        <p>WhatsApp: <a id="waVisit" href="#" target="_blank" rel="noopener">+57 313 687 1669</a></p>
+        <p>Encuentra nuestras prendas en persona, pruébatelas y conoce las ediciones del momento.</p>
+        <div class="links">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Oasis%20Calle%206%20%235-37%20Cali" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn ghost" style="color:var(--ink)" href="https://www.instagram.com/casaoasiscali/" target="_blank" rel="noopener">@casaoasiscali</a>
+        </div>
+      </div>
+      <div id="preguntas">
+        <h2 style="margin-bottom:10px">Preguntas</h2>
+        <details><summary>¿Cómo hago mi pedido?</summary><p>Agrega tus prendas al bolso, elige talla y color, y completa tus datos. Al final se abre WhatsApp con tu pedido listo para enviarnos; ahí confirmamos disponibilidad, envío y pago.</p></details>
+        <details><summary>¿Hacen envíos?</summary><p>Sí, enviamos a toda Colombia. En Cali tu pedido llega en 2 días hábiles y al resto del país en 5 días hábiles. El costo depende de tu ciudad y te lo confirmamos por WhatsApp antes de pagar. En Cali también puedes recoger en Casa Oasis.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Cuando confirmemos tu pedido, te enviamos por WhatsApp un link de pago seguro de Bold para pagar con tarjeta débito o crédito, PSE o Nequi.</p></details>
+        <details><summary>¿Pueden ajustar una prenda a mi medida?</summary><p>Sí. Somos un atelier: marca la opción de ajustes al agregar tu prenda y te contactamos para tomar tus medidas.</p></details>
+        <details><summary>¿Hay unidades de todas las tallas?</summary><p>Algunas prendas están listas para enviar y otras las confeccionamos para ti cuando haces el pedido, en 2 a 3 días hábiles. Al elegir la talla verás si está lista, bajo pedido o agotada.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <svg class="mono" aria-hidden="true"><use href="#ic-mono"/></svg>
+        <span class="wm" role="img" aria-label="Isabella Cruz Atelier" style="width:190px;height:52px;margin-bottom:12px"></span>
+        <p>Moda con propósito · Prendas exclusivas y ediciones limitadas.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="#tienda" data-go="Vestidos">Vestidos</a>
+        <a href="#tienda" data-go="Blusas y tops">Blusas y tops</a>
+        <a href="#tienda" data-go="Pantalones">Pantalones</a>
+        <a href="#tienda" data-go="Faldas">Faldas</a>
+        <a href="#tienda" data-go="Fajones y cinturones">Fajones y cinturones</a>
+        <a href="#tallas">Guía de tallas</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://www.instagram.com/isabellacruz_atelier/" target="_blank" rel="noopener">Instagram · @isabellacruz_atelier</a>
+        <a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp · +57 313 687 1669</a>
+        <a href="#visitanos">Casa Oasis · Calle 6 #5-37, Cali</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Isabella Cruz Atelier · Cali, Colombia</div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.1z"/></svg></a>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <button class="x" data-close aria-label="Cerrar">×</button>
+  <div class="gal">
+    <div class="track" id="track"></div>
+    <button class="nav-g prev" id="gPrev" aria-label="Foto anterior">‹</button>
+    <button class="nav-g next" id="gNext" aria-label="Foto siguiente">›</button>
+    <div class="pip" id="pip"></div>
+  </div>
+  <div class="info">
+    <div class="k" id="mCol"></div>
+    <h2 id="mName"></h2>
+    <div class="price" id="mPrice"></div>
+    <p id="mDesc" style="margin:0"></p>
+    <div><div class="opt-l"><span>Color: <b id="mColorName" style="font-weight:400"></b></span></div><div class="opts" id="mColors"></div></div>
+    <div><div class="opt-l"><span>Talla</span><a href="#tallas" data-close>Guía de tallas</a></div><div class="opts" id="mSizes"></div><p class="estado" id="mEstado" role="status"></p></div>
+    <label class="chk"><input type="checkbox" id="mFit"> Quiero ajustes a mi medida (te contactamos para tomar medidas)</label>
+    <div class="addrow">
+      <div class="qty"><button id="qMinus" aria-label="Menos">−</button><output id="qVal">1</output><button id="qPlus" aria-label="Más">+</button></div>
+      <button class="btn" id="addBtn">Agregar al bolso</button>
+    </div>
+    <div class="msg" id="mMsg" role="status"></div>
+    <p class="small" style="margin:0">Si tu talla dice Bajo pedido, la hacemos para ti en 2 a 3 días hábiles, sin sumar tiempo al envío.</p>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh"><h3 id="dTitle">Tu bolso</h3><button class="x" data-close aria-label="Cerrar bolso">×</button></div>
+  <div class="db" id="db"></div>
+  <div class="df" id="df"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== Configuración de la tienda ===== */
+const TIENDA = {
+  whatsapp: "573136871669",   // Número con indicativo, sin espacios ni +
+  nombre: "Isabella Cruz Atelier",
+  hoja: "1dbxrc7HkjyKxx-mJvkEtD6Vn7sRHPraEm1qR0aoG7_s",   // Hoja de Google con los productos
+  pestana: "Productos"
+};
+/* Copia de respaldo de la hoja: se usa si la hoja no responde. */
+const RESPALDO = "Prenda,Color,Categoría,Precio,Descripción,Talla S,Talla M,Talla L,Talla única,¿Se puede confeccionar?,Visible en la página,Nuevo,Línea o colección,Fotos,Encuadre de la foto,Tono del color (opcional),Estado en la página\nVestido Brisa,Blanco,Vestidos,\"$190,000\",\"Vestido largo de escote en V, mangas amplias abullonadas y cintura recogida. Fresco y luminoso.\",0,0,0,,Sí,Sí,No,,cat/brisa.jpg,,#f3efe6,Bajo pedido\nEnterizo Alba,Terracota,Enterizos,\"$200,000\",\"Enterizo de escote en V, mangas amplias y pierna ancha que alarga la silueta.\",0,0,0,,Sí,Sí,No,,cat/enterizo-alba.jpg,,#b4532a,Bajo pedido\nPantalón Clásico Almar,Azul Almar,Pantalones,\"$170,000\",\"Tiro alto, pinzas al frente y pierna amplia. Combínalo con el Fajón Almar llevado como top.\",0,0,0,,Sí,Sí,No,Almar,cat/pantalon-almar.jpg,,#2d3f73,Bajo pedido\nVestido Angela,Estampado terracota,Vestidos,\"$300,000\",\"Vestido largo estampado de cuello halter y caída recta, lleno de color.\",0,0,0,,Sí,Sí,No,,\"cat/angela.jpg, n/angela2.jpg, n/angela3.jpg\",,#a2402a,Bajo pedido\nBlusa Palma,Negro,Blusas y tops,\"$150,000\",Blusa strapless con frunces y bajo en volante con ribete bordado.,0,0,0,,Sí,Sí,No,,cat/blusa-palma.jpg,,#1d1a18,Bajo pedido\nVestido Danna,Verde oliva,Vestidos,\"$260,000\",\"Pensado para habitar la comodidad sin perder la sutileza. Tirantes finos, escote en V y falda larga con volante. Un infaltable en tonos tierra.\",0,0,0,,Sí,Sí,No,Tierra Viva,\"cat/danna.jpg, n/danna3.jpg, n/danna2.jpg, n/danna4.jpg, danna_tv1.jpg\",,#5f5b2b,Bajo pedido\nFalda Elizabeth,Estampado terracota,Faldas,\"$180,000\",\"Falda larga estampada en tonos terracota y vino, de caída recta.\",0,0,0,,Sí,Sí,No,,cat/falda-elizabeth.jpg,,#8f3326,Bajo pedido\nVestido Katia,Vino y estampado,Vestidos,\"$310,000\",Corpiño vino de tirantes y falda larga estampada: un vestido para ocasiones especiales.,0,0,0,,Sí,Sí,No,,\"cat/katia.jpg, n/katia2.jpg, n/katia3.jpg\",,#6e1f2a,Bajo pedido\nVestido Jacqueline,Estampado terracota,Vestidos,\"$230,000\",Vestido midi estampado de escote en V y mangas amplias. Se ve con el Fajón Café.,0,0,0,,Sí,Sí,No,,cat/jacqueline.jpg,,#c0703f,Bajo pedido\nVestido Raíces,Estampado salvia,Vestidos,\"$220,000\",Vestido cruzado de manga corta con estampado en verde salvia y crema.,0,0,0,,Sí,Sí,No,,cat/raices.jpg,,#a9ab84,Bajo pedido\nVestido Solana,Estampado verde,Vestidos,\"$195,000\",Vestido largo de tirantes con estampado verde y corte recto.,0,0,0,,Sí,Sí,No,,cat/solana.jpg,,#8c9a5b,Bajo pedido\nVestido Palma,Negro y estampado palma,Vestidos,\"$196,000\",Un homenaje a la feminidad que fluye con naturalidad: la sobriedad del negro se encuentra con motivos botánicos en tonos terracota.,0,0,0,,Sí,Sí,No,,\"cat/vestido-palma.jpg, palma1.jpg, palma2.jpg\",,#b23b2a,Bajo pedido\nBlusa Pacific Azul,Azul noche,Blusas y tops,\"$190,000\",\"Blusa de escote cruzado en V y mangas amplias, en un azul profundo.\",0,0,0,,Sí,Sí,No,,cat/pacific-azul.jpg,,#1f2b4a,Bajo pedido\nTop Camel,Camel,Blusas y tops,\"$150,000\",\"Top de tirantes con ribete bordado, fácil de combinar con faldas y pantalones.\",0,0,0,,Sí,Sí,No,,cat/top-camel.jpg,Arriba,#b48a5a,Bajo pedido\nBlusa Karo,Estampado verde,Blusas y tops,\"$185,000\",Blusa estampada en verde y crema de mangas amplias. Se ve con el Cinturón Hoja.,0,0,0,,Sí,Sí,No,,\"cat/karo.jpg, n/karo2.jpg\",,#6f7a3c,Bajo pedido\nCinturón Hoja,Mostaza,Fajones y cinturones,\"$70,000\",Cinturón en forma de hoja que marca la cintura y le da un toque de color a tu look.,,,,0,Sí,Sí,No,,\"n/karo2.jpg, cat/karo.jpg\",Centro,#c99a2e,Bajo pedido\nPantalón Bruma,Rojo vino,Pantalones,\"$188,000\",\"Tiro alto, pinzas y pierna amplia en un rojo vino intenso.\",0,0,0,,Sí,Sí,No,,cat/bruma.jpg,,#7c1426,Bajo pedido\nVestido Aura,Rojo terracota,Vestidos,\"$220,000\",\"Vestido corto de mangas abullonadas, aberturas en la cintura y ribete bordado.\",0,0,0,,Sí,Sí,No,,cat/aura.jpg,,#a3352b,Bajo pedido\nVestido Sonia,Terracota,Vestidos,\"$230,000\",Hombros descubiertos y mangas amplias que caen con movimiento. Se lleva suelto o con el Fajón Blanco.,0,0,0,,Sí,Sí,No,,\"cat/sonia.jpg, n/sonia2.jpg, n/sonia4.jpg, n/sonia3.jpg\",,#b4532a,Bajo pedido\nVestido Vane,Chocolate,Vestidos,\"$240,000\",Vestido largo de tirantes con pechera bordada y caída amplia.,0,0,0,,Sí,Sí,No,,\"cat/vane.jpg, n/vane2.jpg\",,#4a2a1e,Bajo pedido\nBlusa Helena,Chocolate,Blusas y tops,\"$120,000\",Mangas globo y hombros caídos: una blusa hecha para ser protagonista.,0,0,0,,Sí,Sí,No,,\"cat/helena.jpg, n/helena2.jpg, n/helena-ketty.jpg\",,#4a2a1e,Bajo pedido\nPantalón Clásico Negro,Negro,Pantalones,\"$170,000\",\"Tiro alto, pinzas y pierna amplia. Un básico que combina con todo.\",0,0,0,,Sí,Sí,No,,cat/pantalon-negro.jpg,,#1d1a18,Bajo pedido\nVestido Terra Blanco,Blanco,Vestidos,\"$195,000\",Vestido largo de tirantes finos con volante en el bajo.,0,0,0,,Sí,Sí,No,,cat/terra-blanco.jpg,,#f3efe6,Bajo pedido\nVestido Bohemia,Negro,Vestidos,\"$190,000\",Vestido largo de manga larga con abertura en la cintura y lazo.,0,0,0,,Sí,Sí,No,,cat/bohemia.jpg,,#1d1a18,Bajo pedido\nVestido Dalia,Estampado tierra,Vestidos,\"$210,000\",Vestido largo strapless con estampado floral en tonos tierra.,0,0,0,,Sí,Sí,No,,cat/dalia.jpg,,#8a5a45,Bajo pedido\nBlusa Arena,Blanco,Blusas y tops,\"$160,000\",Blusa asimétrica de un solo hombro con manga abullonada.,0,0,0,,Sí,Sí,No,,cat/arena.jpg,Arriba,#f3efe6,Bajo pedido\nVestido Carmenza,Estampado verde,Vestidos,\"$300,000\",Vestido largo estampado en verde oliva con capa de gasa.,0,0,0,,Sí,Sí,No,,cat/carmenza.jpg,,#7d8240,Bajo pedido\nVestido Andrea,Terracota,Vestidos,\"$180,000\",Vestido corto de un solo hombro con lazo a la cintura. En terracota o estampado.,0,0,0,,Sí,Sí,No,,cat/andrea-terracota.jpg,,#b4532a,Bajo pedido\nVestido Andrea,Estampado,Vestidos,\"$180,000\",Vestido corto de un solo hombro con lazo a la cintura. En terracota o estampado.,0,0,0,,Sí,Sí,No,,cat/andrea-estampado.jpg,,#a8774c,Bajo pedido\nVestido Kayla,Vino con estampado,Vestidos,\"$325,000\",Corpiño estampado con tirantes de ribete y falda larga vino con abertura.,0,0,0,,Sí,Sí,No,,\"cat/kayla.jpg, kayla.jpg\",,#6a1d27,Bajo pedido\nFalda Ketty,Estampado verde,Faldas,\"$210,000\",\"Falda midi estampada en verde y crema, con abertura al frente.\",0,0,0,,Sí,Sí,No,,\"cat/ketty.jpg, n/helena-ketty.jpg\",Centro,#7d8240,Bajo pedido\nVestido Soledad,Chocolate y terracota,Vestidos,\"$200,000\",\"Corpiño estampado, falda larga con volante y lazo en contraste.\",0,0,0,,Sí,Sí,No,,cat/soledad.jpg,,#5a3020,Bajo pedido\nPantalón Martina,Marfil,Pantalones,\"$170,000\",\"Tiro alto, pierna amplia y pinzas al frente. Combínalo con la Blusa Helena.\",0,0,0,,Sí,Sí,No,,\"cat/martina.jpg, n/martina3.jpg, n/martina2.jpg\",Centro,#ece5d6,Bajo pedido\nPantalón Amara,Estampado rojo,Pantalones,\"$180,000\",Pantalón amplio estampado en rojo y crema.,0,0,0,,Sí,Sí,No,,cat/amara.jpg,Centro,#b8402f,Bajo pedido\nFajón,Carmesí,Fajones y cinturones,\"$85,000\",\"Marca la cintura y transforma cualquier vestido; algunos también se llevan como top. Elige tu color: Carmesí, Tierra Viva, Almar, Café o Blanco.\",,,,0,Sí,Sí,No,,cat/fajon-carmesi.jpg,,#a3202a,Bajo pedido\nFajón,Tierra Viva,Fajones y cinturones,\"$85,000\",\"Marca la cintura y transforma cualquier vestido; algunos también se llevan como top. Elige tu color: Carmesí, Tierra Viva, Almar, Café o Blanco.\",,,,0,Sí,Sí,No,,cat/fajon-tierra-viva.jpg,,#d0632a,Bajo pedido\nFajón,Almar,Fajones y cinturones,\"$85,000\",\"Marca la cintura y transforma cualquier vestido; algunos también se llevan como top. Elige tu color: Carmesí, Tierra Viva, Almar, Café o Blanco.\",,,,0,Sí,Sí,No,,cat/fajon-almar.jpg,,#2d3f73,Bajo pedido\nFajón,Café,Fajones y cinturones,\"$85,000\",\"Marca la cintura y transforma cualquier vestido; algunos también se llevan como top. Elige tu color: Carmesí, Tierra Viva, Almar, Café o Blanco.\",,,,0,Sí,Sí,No,,cat/jacqueline.jpg,,#4a2a1e,Bajo pedido\nFajón,Blanco,Fajones y cinturones,\"$85,000\",\"Marca la cintura y transforma cualquier vestido; algunos también se llevan como top. Elige tu color: Carmesí, Tierra Viva, Almar, Café o Blanco.\",,,,0,Sí,Sí,No,,cat/sonia.jpg,,#f3efe6,Bajo pedido";
+const TALLAS = [["S","84–88","66–70","90–94"],["M","88–94","70–76","94–100"],["L","94–100","76–82","100–106"]];
+const ORDEN_TALLAS = ["S","M","L","Única"];
+const TONOS = {negro:"#1d1a18",blanco:"#f3efe6",hueso:"#f1ece2",marfil:"#ece5d6",crema:"#ece2cc",beige:"#d9c6a5",arena:"#d8c3a0",camel:"#b48a5a",
+  cafe:"#4a2a1e",chocolate:"#4a2a1e",terracota:"#b4532a",naranja:"#d0632a",mostaza:"#c99a2e",amarillo:"#d9b23a",rojo:"#a3302a",vino:"#6e1f2a",
+  carmesi:"#a3202a",rosado:"#d9a3a0",rosa:"#d9a3a0",oliva:"#5f5b2b",verde:"#6f7a3c",salvia:"#a9ab84",azul:"#2d3f73",gris:"#8d8a85",estampado:"#a8774c"};
+/* ====================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cop=n=>"$"+Math.round(n).toLocaleString("es-CO").replace(/,/g,".");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[¿?]/g,"").trim();
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const waLink=t=>"https://wa.me/"+(TIENDA.whatsapp||"")+"?text="+encodeURIComponent(t);
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+let PRODUCTOS=[];
+const byId=id=>PRODUCTOS.find(p=>p.id===id);
+
+/* --- leer la hoja --- */
+function leerCSV(t){
+  const out=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}
+    else f+=c}
+  if(f!==""||row.length){row.push(f);out.push(row)}
+  return out;
+}
+function foto(x){
+  x=x.trim();if(!x)return null;
+  const m=x.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/)||x.match(/[?&]id=([\w-]{20,})/);
+  if(m)return "https://lh3.googleusercontent.com/d/"+m[1]+"=w1200";
+  if(/^https?:\/\//.test(x))return x;
+  return "img/"+x.replace(/^\/?(img\/)?/,"").replace(/\.(jpe?g|png)$/i,".webp");
+}
+const sm=x=>/^img\/.*\.webp$/.test(x)?x.replace(/\.webp$/,"-sm.webp"):x.replace(/=w1200$/,"=w640");
+const ENCUADRE={arriba:"50% 15%",centro:"50% 55%",abajo:"50% 78%"};
+function construir(csv){
+  const filas=leerCSV(csv);if(filas.length<2)return[];
+  const H=filas.shift().map(norm);
+  const col=(...k)=>H.findIndex(h=>k.some(x=>h===x||h.startsWith(x)));
+  const I={prenda:col("prenda"),color:H.indexOf("color"),cat:col("categoria"),precio:col("precio"),desc:col("descripcion"),
+    S:col("talla s"),M:col("talla m"),L:col("talla l"),"Única":col("talla unica"),conf:col("se puede confeccionar","confeccion"),
+    vis:col("visible"),nuevo:col("nuevo"),linea:col("linea"),fotos:col("fotos"),enc:col("encuadre"),tono:col("tono")};
+  if(I.prenda<0)return[];
+  const v=(r,k)=>I[k]>=0?String(r[I[k]]??"").trim():"";
+  const si=x=>norm(x)==="si";
+  const mapa=new Map();
+  for(const r of filas){
+    const nombre=v(r,"prenda");if(!nombre)continue;
+    if(norm(v(r,"vis"))==="no")continue;
+    const id=slug(nombre);let p=mapa.get(id);
+    if(!p){p={id,nombre,cat:v(r,"cat")||"Vestidos",precio:+(v(r,"precio").replace(/[^\d]/g,""))||0,desc:v(r,"desc"),colec:v(r,"linea"),
+      nuevo:si(v(r,"nuevo")),pos:ENCUADRE[norm(v(r,"enc"))]||"50% 30%",imgs:[],colores:[],tallas:[]};mapa.set(id,p)}
+    const fs=v(r,"fotos").split(",").map(foto).filter(Boolean);
+    const cn=v(r,"color")||"Único";
+    const stock={};
+    for(const t of ORDEN_TALLAS){const x=v(r,t);if(x!==""){stock[t]=parseInt(x.replace(/[^\d]/g,""))||0;if(!p.tallas.includes(t))p.tallas.push(t)}}
+    if(!Object.keys(stock).length){stock["Única"]=0;if(!p.tallas.includes("Única"))p.tallas.push("Única")}
+    const tono=v(r,"tono");const clave=Object.keys(TONOS).find(k=>norm(cn).includes(k));
+    p.colores.push({n:cn,h:/^#[0-9a-f]{3,8}$/i.test(tono)?tono:(clave?TONOS[clave]:"#b9ab9c"),img:fs.length?p.imgs.length:null,stock,conf:si(v(r,"conf"))});
+    p.imgs.push(...fs);
+  }
+  const ps=[...mapa.values()];
+  ps.forEach(p=>{p.tallas.sort((a,b)=>ORDEN_TALLAS.indexOf(a)-ORDEN_TALLAS.indexOf(b));if(!p.imgs.length)p.imgs.push("img/cat/atelier.webp")});
+  return ps;
+}
+/* disponibilidad: "lista", "pedido", "agotada" o null si la talla no existe en ese color */
+const estado=(c,t)=>{if(!c||!(t in c.stock))return null;return c.stock[t]>0?"lista":c.conf?"pedido":"agotada"};
+const agotado=p=>p.colores.every(c=>Object.keys(c.stock).every(t=>estado(c,t)==="agotada"));
+const ESTADO_TXT={lista:"Lista para enviar",pedido:"Bajo pedido",agotada:"Agotada"};
+const ESTADO_LARGO={
+  lista:"Lista para enviar. Llega en 2 días hábiles en Cali y en 5 al resto de Colombia.",
+  pedido:"Bajo pedido: la hacemos para ti en 2 a 3 días hábiles. Ese tiempo no se suma al de envío.",
+  agotada:"Agotada en esta talla."};
+
+let bag=[];try{bag=JSON.parse(localStorage.getItem("ica-bag")||"[]")}catch(e){bag=[]}
+const save=()=>{try{localStorage.setItem("ica-bag",JSON.stringify(bag))}catch(e){}};
+const colorDe=(p,n)=>p.colores.find(c=>c.n===n);
+
+$("#sizeRows").innerHTML=TALLAS.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("");
+$("#fab").href=waLink("Hola Isabella Cruz Atelier, quiero más información sobre sus prendas.");
+$("#waFoot").href=$("#fab").href;$("#waVisit").href=$("#fab").href;
+{const st=$("#strip"),mv=d=>st.scrollBy({left:d*st.clientWidth*.8,behavior:reduce()});$("#lPrev").addEventListener("click",()=>mv(-1));$("#lNext").addEventListener("click",()=>mv(1));st.addEventListener("keydown",e=>{if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)})}
+
+/* tienda */
+const CATS=["Todo","Vestidos","Blusas y tops","Pantalones","Faldas","Enterizos","Fajones y cinturones"];
+const coincide=(p,f)=>f==="Todo"||p.cat===f;
+const POR_PAGINA=12;
+let filtro="Todo",busca="",mostrarN=POR_PAGINA,listo=false;
+function chips(){
+  const extra=[...new Set(PRODUCTOS.map(p=>p.cat))].filter(c=>!CATS.includes(c));
+  const cats=[...CATS,...extra].filter(c=>c==="Todo"||PRODUCTOS.some(p=>p.cat===c));
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c===filtro}">${esc(c)} <span class="n">${PRODUCTOS.filter(p=>coincide(p,c)).length}</span></button>`).join("");
+}
+function render(){
+  if(!listo){$("#grid").innerHTML=`<p class="empty">Cargando prendas…</p>`;return}
+  let l=PRODUCTOS.filter(p=>coincide(p,filtro)&&(!busca||norm(p.nombre+" "+p.cat+" "+p.colores.map(c=>c.n).join(" ")).includes(norm(busca))));
+  const s=$("#sort").value; if(s==="asc")l=[...l].sort((a,b)=>a.precio-b.precio); if(s==="desc")l=[...l].sort((a,b)=>b.precio-a.precio);
+  const total=l.length; l=l.slice(0,mostrarN);
+  $("#grid").innerHTML=l.length?l.map(p=>{const ag=agotado(p);const tag=ag?"Agotada":p.nuevo?"Nuevo":p.colec;return `<article class="card${ag?" sold":""}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.nombre)}">
+    <div class="ph">${tag?`<span class="tag${ag?" out":p.nuevo?" new":""}">${esc(tag)}</span>`:""}${p.imgs.slice(0,matchMedia("(hover:hover)").matches?2:1).map(i=>`<img src="${esc(sm(i))}" alt="${esc(p.nombre)}" loading="lazy" style="object-position:${p.pos}">`).join("")}<button class="quick" data-id="${p.id}">Ver prenda</button></div>
+    <h3>${esc(p.nombre)}</h3>
+    <div class="meta"><span>${esc(p.colores.length>1?p.colores.length+" colores":p.colores[0].n)}</span><span class="dots">${p.colores.map(c=>`<i class="dot" style="background:${c.h}" title="${esc(c.n)}"></i>`).join("")}</span></div>
+    <div class="price">${cop(p.precio)}</div></article>`}).join(""):`<p class="empty">No encontramos prendas con esa búsqueda. Prueba con otra palabra o escríbenos por WhatsApp.</p>`;
+  $("#more").hidden=total<=mostrarN;
+  $("#more").textContent=`Ver más prendas (${total-mostrarN})`;
+  $("#shown").textContent=total?`Mostrando ${l.length} de ${total} prendas`:"";
+  $$(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===filtro));
+}
+$("#more").addEventListener("click",()=>{mostrarN+=POR_PAGINA;render()});
+$("#q").addEventListener("input",e=>{busca=e.target.value.trim();mostrarN=POR_PAGINA;render()});
+function ir(cat){filtro=cat==="Todo"||PRODUCTOS.some(p=>p.cat===cat)?cat:"Todo";mostrarN=POR_PAGINA;render();$("#tienda").scrollIntoView({behavior:reduce()})}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){filtro=b.dataset.cat;mostrarN=POR_PAGINA;render()}});
+$("#sort").addEventListener("change",render);
+$$("[data-go]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();ir(b.dataset.go)}));
+$("#grid").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)abrir(c.dataset.id)});
+$("#grid").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".card"))abrir(e.target.dataset.id)});
+
+/* capas */
+let lastFocus=null;
+function mostrar(el){lastFocus=document.activeElement;$("#scrim").classList.add("on");el.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>el.querySelector("[data-close]")?.focus(),50)}
+function cerrar(){$("#modal").classList.remove("on");$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");document.body.style.overflow="";lastFocus?.focus?.()}
+$("#scrim").addEventListener("click",cerrar);
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))cerrar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();if($("#modal").classList.contains("on")&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))mover(e.key==="ArrowRight"?1:-1)});
+$("#menuBtn").addEventListener("click",()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)});
+$("#nav").addEventListener("click",e=>{if(e.target.closest("a")){$("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false")}});
+
+/* ficha de producto */
+let cur=null,sel={};
+function tallasFicha(){
+  const c=colorDe(cur,sel.color);
+  if(c&&!sel.talla){const ok=cur.tallas.filter(t=>estado(c,t)&&estado(c,t)!=="agotada");if(ok.length===1&&Object.keys(c.stock).length===1)sel.talla=ok[0]}
+  $("#mSizes").innerHTML=cur.tallas.map(t=>{
+    const e=c?estado(c,t):(cur.colores.some(x=>estado(x,t)&&estado(x,t)!=="agotada")?"":"agotada");
+    if(c&&e===null)return"";
+    const off=e==="agotada";
+    return `<button class="opt sz${off?" off":""}${e==="pedido"?" bp":""}" data-t="${t}" aria-pressed="${sel.talla===t}" ${off?'disabled aria-disabled="true"':""} title="${e?ESTADO_TXT[e]:""}">${t}</button>`}).join("");
+  const todo=agotado(cur);
+  const e=c&&sel.talla?estado(c,sel.talla):null;
+  $("#mEstado").textContent=todo?"Esta prenda está agotada por ahora. Escríbenos por WhatsApp si quieres que te avisemos cuando vuelva.":e?ESTADO_LARGO[e]:(c?(cur.tallas.some(t=>estado(c,t)==="pedido")?"Elige tu talla. Las que tienen punto verde se hacen bajo pedido.":"Elige tu talla para ver la disponibilidad."):"Elige un color para ver las tallas.");
+  $("#mEstado").className="estado"+(e?" "+e:"");
+  $("#addBtn").disabled=todo||e==="agotada";
+  $("#addBtn").textContent=todo?"Agotada":"Agregar al bolso";
+}
+function abrir(id){
+  const p=byId(id);if(!p)return;cur=p;
+  sel={color:p.colores.length===1?p.colores[0].n:"",talla:"",qty:1};
+  $("#track").innerHTML=p.imgs.map((i,k)=>`<img src="${esc(i)}" alt="${esc(p.nombre)}, foto ${k+1}" style="object-position:${p.pos}">`).join("");
+  $("#track").scrollLeft=0;
+  $("#pip").innerHTML=p.imgs.length>1?p.imgs.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join(""):"";
+  $("#gPrev").hidden=$("#gNext").hidden=p.imgs.length<2;
+  $("#mCol").textContent=(p.colec?"Línea "+p.colec+" · ":"")+p.cat;$("#mName").textContent=p.nombre;$("#mPrice").textContent=cop(p.precio);$("#mDesc").textContent=p.desc;
+  $("#mColors").innerHTML=p.colores.map(c=>{const off=Object.keys(c.stock).every(t=>estado(c,t)==="agotada");return `<button class="opt${off?" off":""}" data-c="${esc(c.n)}" aria-pressed="${sel.color===c.n}" ${off?'disabled aria-disabled="true" title="Agotado"':""}><i class="dot" style="background:${c.h}"></i>${esc(c.n)}</button>`}).join("");
+  $("#mColorName").textContent=sel.color||"elige uno";$("#mFit").checked=false;$("#qVal").textContent="1";$("#mMsg").textContent="";
+  tallasFicha();
+  mostrar($("#modal"));
+}
+function mover(d){const t=$("#track");t.scrollTo({left:t.scrollLeft+d*t.clientWidth,behavior:"smooth"})}
+$("#gPrev").addEventListener("click",()=>mover(-1));$("#gNext").addEventListener("click",()=>mover(1));
+$("#track").addEventListener("scroll",()=>{const t=$("#track"),k=Math.round(t.scrollLeft/t.clientWidth);$$("#pip i").forEach((i,j)=>i.classList.toggle("on",j===k))});
+$("#mColors").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;sel.color=b.dataset.c;$$("#mColors .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#mColorName").textContent=sel.color;
+  const c=colorDe(cur,sel.color);if(sel.talla&&(!estado(c,sel.talla)||estado(c,sel.talla)==="agotada"))sel.talla="";
+  if(c&&c.img!=null){const t=$("#track");t.scrollTo({left:c.img*t.clientWidth,behavior:"smooth"})}
+  tallasFicha()});
+$("#mSizes").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;sel.talla=b.dataset.t;$("#mMsg").textContent="";tallasFicha()});
+$("#qMinus").addEventListener("click",()=>{sel.qty=Math.max(1,sel.qty-1);$("#qVal").textContent=sel.qty});
+$("#qPlus").addEventListener("click",()=>{const c=colorDe(cur,sel.color);const max=c&&sel.talla&&!c.conf?Math.max(1,c.stock[sel.talla]||1):9;sel.qty=Math.min(max,sel.qty+1);$("#qVal").textContent=sel.qty});
+$("#addBtn").addEventListener("click",()=>{
+  if(!sel.color){$("#mMsg").textContent="Elige un color.";return}
+  if(!sel.talla){$("#mMsg").textContent="Elige tu talla.";return}
+  const fit=$("#mFit").checked, k=[cur.id,sel.color,sel.talla,fit].join("|"), ex=bag.find(i=>i.k===k);
+  if(ex)ex.qty=Math.min(9,ex.qty+sel.qty);else bag.push({k,id:cur.id,color:sel.color,talla:sel.talla,fit,qty:sel.qty});
+  save();pintarBolso();cerrar();toast(cur.nombre+" está en tu bolso");
+});
+
+/* bolso y pedido */
+let paso="bolso";
+const total=()=>bag.reduce((s,i)=>s+byId(i.id).precio*i.qty,0);
+const estadoItem=i=>{const p=byId(i.id);return estado(colorDe(p,i.color),i.talla)};
+function pintarBolso(){
+  const n=bag.reduce((s,i)=>s+i.qty,0);$("#count").textContent=n;$("#count").dataset.n=n;
+  if(paso==="datos")return pintarDatos();
+  if(!bag.length){$("#db").innerHTML=`<div class="done"><p>Tu bolso está vacío.</p></div>`;$("#df").innerHTML=`<button class="btn full" data-close>Seguir viendo prendas</button>`;return}
+  const hayAgotadas=bag.some(i=>estadoItem(i)==="agotada");
+  $("#db").innerHTML=bag.map((i,x)=>{const p=byId(i.id);const c=colorDe(p,i.color);const e=estadoItem(i);return `<div class="li"><img src="${esc(sm(p.imgs[c&&c.img!=null?c.img:0]))}" alt="" style="object-position:${p.pos}"><div>
+    <b>${esc(p.nombre)}</b><small>${esc(i.color)} · Talla ${esc(i.talla)}${i.fit?" · Ajustes a la medida":""}</small>
+    <small class="est ${e}">${e==="agotada"?"Se agotó: quítala del bolso":ESTADO_TXT[e]||""}</small>
+    <div class="row"><div class="qty"><button data-q="${x}" data-d="-1" aria-label="Menos">−</button><output>${i.qty}</output><button data-q="${x}" data-d="1" aria-label="Más">+</button></div><span class="price">${cop(p.precio*i.qty)}</span></div>
+    <button class="rm" data-rm="${x}">Quitar</button></div></div>`}).join("");
+  $("#df").innerHTML=`<div class="tot"><span>Subtotal</span><b>${cop(total())}</b></div><p class="small" style="margin:0">Envío en Cali: 2 días hábiles. Resto de Colombia: 5 días hábiles. El costo se confirma por WhatsApp según tu ciudad.</p>${hayAgotadas?`<p class="msg" style="margin:0">Una prenda de tu bolso se agotó. Quítala para seguir.</p>`:""}<button class="btn full" id="toDatos" ${hayAgotadas?"disabled":""}>Finalizar pedido</button>`;
+}
+function pintarDatos(){
+  $("#db").innerHTML=`<form class="form" id="fPedido" novalidate>
+    <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
+    <label>Celular<input name="cel" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <div><div style="font-size:14.5px;margin-bottom:5px">Entrega</div><div class="seg">
+      <label><input type="radio" name="ent" value="Envío a domicilio" checked> Envío a domicilio</label>
+      <label><input type="radio" name="ent" value="Recoger en Casa Oasis, Cali"> Recoger en Casa Oasis</label></div></div>
+    <label class="envio">Ciudad<input name="ciudad" autocomplete="address-level2"></label>
+    <label class="envio">Dirección<input name="dir" autocomplete="street-address"></label>
+    <label>Notas (opcional)<textarea name="notas" placeholder="Fecha en que la necesitas, medidas, preguntas…"></textarea></label>
+    <div class="msg" id="fMsg" role="status"></div></form>`;
+  $("#df").innerHTML=`<div class="tot"><span>Subtotal</span><b>${cop(total())}</b></div><button class="btn full" type="submit" form="fPedido">Preparar pedido para WhatsApp</button><button class="rm" id="toBolso">Volver al bolso</button>`;
+  const f=$("#fPedido");
+  const envio=()=>$$(".envio").forEach(l=>l.hidden=f.ent.value!=="Envío a domicilio");
+  f.addEventListener("change",envio);envio();
+  f.addEventListener("submit",e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));
+    if(!d.nombre.trim()||!d.cel.trim()){$("#fMsg").textContent="Escribe tu nombre y celular.";return}
+    if(d.ent==="Envío a domicilio"&&(!d.ciudad.trim()||!d.dir.trim())){$("#fMsg").textContent="Escribe tu ciudad y dirección para el envío.";return}
+    pintarListo(d)});
+}
+function pintarListo(d){
+  const ref="IC-"+Date.now().toString(36).slice(-5).toUpperCase();
+  const lineas=bag.map(i=>{const p=byId(i.id);return `- ${p.nombre} | ${i.color} | Talla ${i.talla} | x${i.qty} | ${cop(p.precio*i.qty)} | ${ESTADO_TXT[estadoItem(i)]||""}${i.fit?"\n  (Con ajustes a la medida)":""}`}).join("\n");
+  const t=`Hola ${TIENDA.nombre}, quiero hacer este pedido (${ref}):\n\n${lineas}\n\nSubtotal: ${cop(total())} (envío por confirmar)\n\nNombre: ${d.nombre}\nCelular: ${d.cel}\nEntrega: ${d.ent}${d.ent==="Envío a domicilio"?` - ${d.ciudad}, ${d.dir}`:""}${d.notas.trim()?`\nNotas: ${d.notas}`:""}\n\nQuedo pendiente del link de pago.`;
+  paso="listo";
+  $("#db").innerHTML=`<div class="done"><h3>Tu pedido está listo</h3><p style="margin:0">Envíalo por WhatsApp: te confirmamos disponibilidad y costo del envío, y te mandamos el link de pago seguro de Bold. Tu pedido no queda hecho hasta que lo envíes.</p><pre id="txt"></pre></div>`;
+  $("#txt").textContent=t;
+  $("#df").innerHTML=`<a class="btn full" href="${waLink(t)}" target="_blank" rel="noopener" id="sendWa">Abrir WhatsApp con mi pedido</a><button class="btn ghost full" style="color:var(--ink)" id="cpy">Copiar pedido</button><button class="rm" id="toBolso">Volver al bolso</button>`;
+  $("#cpy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(t);toast("Pedido copiado")}catch(e){toast("No se pudo copiar; selecciona el texto")}});
+  $("#sendWa").addEventListener("click",()=>{setTimeout(()=>{$("#db").querySelector(".done p").textContent="Si WhatsApp se abrió con tu pedido, solo falta presionar enviar allá. Te respondemos pronto.";if(!$("#vaciar")){const b=document.createElement("button");b.className="rm";b.id="vaciar";b.textContent="Ya lo envié: vaciar mi bolso";$("#df").append(b)}},300)});
+}
+$("#drawer").addEventListener("click",e=>{
+  const q=e.target.closest("[data-q]"),r=e.target.closest("[data-rm]");
+  if(q){const i=bag[q.dataset.q];i.qty=Math.max(1,Math.min(9,i.qty+ +q.dataset.d));save();pintarBolso()}
+  if(r){bag.splice(+r.dataset.rm,1);save();pintarBolso()}
+  if(e.target.closest("#toDatos")&&!e.target.closest("#toDatos").disabled){paso="datos";pintarDatos()}
+  if(e.target.closest("#toBolso")){paso="bolso";pintarBolso()}
+  if(e.target.closest("#vaciar")){bag=[];save();paso="bolso";pintarBolso();toast("¡Gracias por tu pedido!")}
+});
+$("#bagBtn").addEventListener("click",()=>{if(paso==="listo")paso="bolso";pintarBolso();mostrar($("#drawer"))});
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* arranque: lee la hoja de Google; si no responde, usa la copia de respaldo */
+async function iniciar(){
+  render();
+  let csv=null;
+  if(TIENDA.hoja){
+    try{
+      const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),7000);
+      const r=await fetch(`https://docs.google.com/spreadsheets/d/${TIENDA.hoja}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(TIENDA.pestana)}&t=${Date.now()}`,{signal:ctl.signal,cache:"no-store"});
+      clearTimeout(to);
+      if(r.ok){const t=await r.text();if(norm(t.slice(0,80)).includes("prenda"))csv=t}
+    }catch(e){}
+  }
+  let ps=csv?construir(csv):[];
+  if(!ps.length)ps=construir(RESPALDO);
+  PRODUCTOS=ps;
+  bag=bag.filter(i=>{const p=byId(i.id);return p&&colorDe(p,i.color)&&p.tallas.includes(i.talla)});save();
+  listo=true;chips();render();pintarBolso();
+}
+iniciar();
+}
+</script>
+</body>
+</html>

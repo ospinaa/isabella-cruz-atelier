@@ -1,0 +1,4 @@
+# Configuración de Netlify: la página es estática, no necesita compilarse.
+[build]
+  publish = "."
+  command = ""
