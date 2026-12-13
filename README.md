@@ -29,5 +29,6 @@ Cada cambio que se sube a la rama `main` se publica solo en Netlify (cuando el p
 - HTTPS obligatorio (Netlify).
 - `public/_headers` agrega reglas para el navegador: solo se carga contenido de la propia página, de Google (hoja, fotos de Drive y fuentes); nadie puede meter la página en un marco; cámara, micrófono y ubicación bloqueados.
 - Lo que llega de la hoja se muestra como texto, nunca como código.
+- El repositorio es público a propósito: el código de una página estática ya lo puede ver cualquier visitante desde su navegador, y aquí no hay contraseñas ni datos privados. Así Netlify (plan gratis) puede publicar cada cambio automáticamente. Nunca subir a este repositorio contraseñas, llaves de API ni datos de clientas.
 - Las llaves reales son las cuentas: Google (hoja), GitHub (este repositorio) y Netlify. Todas deben tener verificación en dos pasos.
 - La hoja debe estar compartida como "Cualquier persona con el enlace: Lector", nunca como Editor. No guardar en ella costos ni datos de clientas.
